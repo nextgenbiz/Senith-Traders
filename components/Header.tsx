@@ -75,12 +75,12 @@ export default function Header() {
 
           {/* CTA Button */}
           <div className="hidden lg:block">
-            <Link
+            {/* <Link
               href="/contact"
               className="bg-[#2D5016] text-white px-6 py-2.5 rounded-sm font-bold text-sm tracking-wide hover:bg-[#1E3A0F] transition-colors duration-200 uppercase"
             >
-              Get Bulk Quote
-            </Link>
+              
+            </Link> */}
           </div>
 
           {/* Mobile Menu Toggle */}

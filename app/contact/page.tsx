@@ -416,26 +416,36 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map placeholder */}
-      <section className="h-64 bg-[#2D5016]/5 relative overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center">
-            <MapPin size={40} className="text-[#2D5016] mx-auto mb-3 opacity-30" />
-            <p className="text-[#2D5016] font-bold text-sm opacity-40 uppercase tracking-widest">
-              Tamil Nadu, India
-            </p>
-          </div>
-        </div>
-        {/* Decorative grid */}
-        <div
-          className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage:
-              "linear-gradient(#2D5016 1px, transparent 1px), linear-gradient(90deg, #2D5016 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-      </section>
+    <section className="relative h-[450px] overflow-hidden">
+  <iframe
+    src="https://maps.google.com/maps?q=Seithur%20Virudhunagar%20Tamil%20Nadu%20626121&t=&z=15&ie=UTF8&iwloc=&output=embed"
+    width="100%"
+    height="100%"
+    style={{ border: 0 }}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+  />
+
+  {/* Location Card */}
+  <div className="absolute bottom-6 left-6 bg-white p-5 rounded-2xl shadow-xl max-w-sm">
+    <h3 className="font-bold text-[#2D5016] text-lg mb-2">
+      Senthil Traders
+    </h3>
+
+    <p className="text-gray-600 text-sm leading-relaxed">
+      2, Periyasamy Devar Lane,
+      <br />
+      Seithur - 626121,
+      <br />
+      Rajapalayam Taluk,
+      <br />
+      Virudhunagar District,
+      <br />
+      Tamil Nadu, India
+    </p>
+  </div>
+</section>
     </>
   );
 }
