@@ -13,13 +13,13 @@ export default function HeroSection() {
       />
 
       {/* Bottom vignette */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/1" />
 
       {/* Left side text readability — logo green tint */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#2D5016]/70 via-[#2D5016]/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2D5016]/10 via-[#2D5016]/20 to-transparent" />
 
       {/* Subtle cinematic corner */}
-      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-to-tr from-[#1E3A0F]/15 to-transparent" />
+      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-to-tr from-[#1E3A0F]/5 to-transparent" />
 
       {/* Light grain texture */}
       <div
@@ -36,7 +36,7 @@ export default function HeroSection() {
         <div className="max-w-[560px]">
           {/* Headline */}
           <h1 className="text-[2rem] sm:text-[2.7rem] lg:text-[3.3rem] font-extrabold text-white leading-[1.1] tracking-tight mb-4">
-            Fresh Coconuts.{" "}
+            Fresh Coconuts{" "}
             <span
               className="text-[#A8D878]"
               style={{ textShadow: "0 0 20px rgba(168,216,120,0.30)" }}

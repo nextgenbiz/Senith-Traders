@@ -59,7 +59,25 @@ const CARD_STAGGER = 180;
 function ProcessSteps() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [triggered, setTriggered] = useState(false);
+const [lineProgress, setLineProgress] = useState(0);
+useEffect(() => {
+  if (!triggered) return;
 
+  const duration = 1800;
+  const start = performance.now();
+
+  const animate = (time: number) => {
+    const progress = Math.min((time - start) / duration, 1);
+
+    setLineProgress(progress);
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    }
+  };
+
+  requestAnimationFrame(animate);
+}, [triggered]);
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -77,59 +95,78 @@ function ProcessSteps() {
   return (
     <div ref={sectionRef} className="relative">
       {/* Desktop animated SVG connector line — no background track */}
-      <div
-        className="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-0 pointer-events-none"
-        style={{ zIndex: 0 }}
-      >
-        <svg className="w-full overflow-visible" height="2" preserveAspectRatio="none">
-          <line
-            x1="0" y1="1" x2="100%" y2="1"
-            stroke="url(#lineGrad)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            style={{
-              strokeDasharray: "100%",
-              strokeDashoffset: triggered ? "0%" : "100%",
-              transition: triggered
-                ? "stroke-dashoffset 0.85s cubic-bezier(0.4, 0, 0.2, 1) 0.1s"
-                : "none",
-            }}
-          />
-          <defs>
-            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#2D5016" />
-              <stop offset="50%" stopColor="#3D6B1F" />
-              <stop offset="100%" stopColor="#2D5016" />
-            </linearGradient>
-          </defs>
-        </svg>
+      {/* Desktop Process Line */}
+<div
+  className="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-0 pointer-events-none"
+  style={{ zIndex: 0 }}
+>
+  <div className="relative h-[2px] w-full">
+    
+    {/* Background line */}
+    <div className="absolute inset-0 bg-[#DDE5D8]" />
+
+    {/* Revealing line */}
+    <div
+      className="absolute left-0 top-0 h-[2px] bg-gradient-to-r from-[#2D5016] via-[#4A7A28] to-[#2D5016]"
+      style={{
+        width: `${lineProgress * 100}%`,
+      }}
+    />
+
+    {/* Moving glow */}
+    <div
+      className="absolute top-1/2 -translate-y-1/2"
+      style={{
+        left: `${lineProgress * 100}%`,
+      }}
+    >
+      <div className="relative">
+        
+        {/* Outer glow */}
+        <div className="absolute -inset-4 bg-[#A8D878]/40 rounded-full blur-xl animate-pulse" />
+
+        {/* Middle glow */}
+        <div className="absolute -inset-2 bg-[#A8D878]/60 rounded-full blur-md" />
+
+        {/* Dot */}
+        <div className="relative w-4 h-4 rounded-full bg-[#A8D878] border-2 border-white shadow-[0_0_25px_rgba(168,216,120,0.9)]" />
       </div>
+    </div>
+  </div>
+</div>
 
       {/* Step cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {steps.map((step, i) => {
           const delay = CARD_BASE_DELAY + i * CARD_STAGGER;
+          const revealPoint = (i + 1) / steps.length;
+const visible = lineProgress >= revealPoint - 0.12;
           return (
             <div
               key={step.number}
               className="relative flex flex-col items-center text-center group"
-              style={{
-                opacity: triggered ? 1 : 0,
-                transform: triggered ? "translateY(0)" : "translateY(32px)",
-                transition: triggered
-                  ? `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`
-                  : "none",
-              }}
+          style={{
+  opacity: visible ? 1 : 0,
+  transform: visible
+    ? "translateY(0)"
+    : "translateY(40px)",
+  transition:
+    "opacity 0.6s ease, transform 0.6s ease",
+}}
             >
               {/* Step circle */}
               <div
                 className="relative z-10 w-28 h-28 rounded-full bg-white border-2 border-[#2D5016] flex flex-col items-center justify-center mb-6 shadow-md group-hover:border-[#3D6B1F] group-hover:shadow-xl transition-all duration-300"
-                style={{
-                  transform: triggered ? "scale(1)" : "scale(0.7)",
-                  transition: triggered
-                    ? `transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay + 80}ms`
-                    : "none",
-                }}
+              style={{
+  transform: visible
+    ? "scale(1)"
+    : "scale(0.5)",
+  transition:
+    "transform 0.5s cubic-bezier(0.34,1.56,0.64,1)",
+  boxShadow: visible
+    ? "0 0 0 8px rgba(168,216,120,0.08), 0 12px 30px rgba(45,80,22,0.15)"
+    : "none",
+}}
               >
                 {/* Pulse ring on hover */}
                 <div className="absolute inset-0 rounded-full border-2 border-[#3D6B1F] opacity-0 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500" />

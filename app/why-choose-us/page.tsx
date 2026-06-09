@@ -68,56 +68,42 @@ const stats = [
 export default function WhyChooseUsPage() {
   return (
     <>
-      {/* Hero Banner */}
-      <section className="relative pt-32 pb-24 overflow-hidden min-h-[380px] flex items-end">
-        {/* Background image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/coco.jpeg')" }}
-        />
-        {/* Gradient: deep green from left + top-to-bottom darkening */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1E3A0F]/95 via-[#2D5016]/80 to-[#2D5016]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A0F]/60 via-transparent to-black/20" />
+    {/* Hero Banner */}
+<section className="relative overflow-hidden min-h-[520px] flex items-center justify-center">
+  {/* Background image */}
+  <div
+    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+    style={{ backgroundImage: "url('/whybanner.png')" }}
+  />
 
-        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <AnimateOnScroll>
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-8 h-0.5 bg-[#A8D878]" />
-              <span className="text-[#A8D878] text-xs font-bold uppercase tracking-widest">
-                Our Advantage
-              </span>
-              <div className="w-8 h-0.5 bg-[#A8D878]" />
-            </div>
-            <h1 className="text-5xl lg:text-6xl font-black text-white mb-4 drop-shadow-lg">
-              Why Choose Us
-            </h1>
-            <p className="text-green-100 text-lg max-w-xl mx-auto drop-shadow">
-              Discover why leading bulk buyers across India trust Senthil
-              Traders for their coconut supply needs.
-            </p>
-          </AnimateOnScroll>
-        </div>
-      </section>
+  {/* Gradient Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#1E3A0F]/20 via-[#2D5016]/30 to-[#2D5016]/20" />
+  <div className="absolute inset-0 bg-black/30" />
 
-      {/* Stats Bar */}
-      <section className="bg-[#1E3A0F] py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, i) => (
-              <AnimateOnScroll key={stat.label} delay={i * 100} direction="up">
-                <div className="text-center">
-                  <p className="text-4xl font-black text-[#A8D878] mb-1">
-                    {stat.value}
-                  </p>
-                  <p className="text-green-300 text-sm font-medium uppercase tracking-wide">
-                    {stat.label}
-                  </p>
-                </div>
-              </AnimateOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
+  {/* Content */}
+  <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <AnimateOnScroll>
+      <div className="flex items-center justify-center gap-3 mb-5">
+        <div className="w-10 h-[1px] bg-[#A8D878]" />
+        <span className="text-white  text-sm font-semibold uppercase tracking-[0.3em]">
+          Our Advantage
+        </span>
+        <div className="w-10 h-[1px] bg-[#A8D878]" />
+      </div>
+
+      <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight">
+        Why Choose Us
+      </h1>
+
+      <p className="text-lg md:text-xl text-green-100 max-w-2xl mx-auto leading-relaxed">
+        Discover why leading bulk buyers across India trust Senthil
+        Traders for their coconut supply needs.
+      </p>
+    </AnimateOnScroll>
+  </div>
+</section>
+
+     
 
       {/* Two-Column Layout */}
       <section className="section-pad bg-white">

@@ -100,35 +100,41 @@ export default function ProductsPage() {
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative pt-32 pb-24 overflow-hidden min-h-[380px] flex items-end">
-        {/* Background image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/mature.jpg')" }}
-        />
-        {/* Gradient: strong green overlay left-to-right + bottom darkening */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1E3A0F]/95 via-[#2D5016]/80 to-[#2D5016]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A0F]/60 via-transparent to-black/20" />
+    <section className="relative overflow-hidden min-h-[520px] flex items-center justify-center">
+  {/* Background image */}
+  <div
+    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+    style={{
+      backgroundImage: "url('/pbanner.png')",
+    }}
+  />
 
-        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <AnimateOnScroll>
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-8 h-0.5 bg-[#A8D878]" />
-              <span className="text-[#A8D878] text-xs font-bold uppercase tracking-widest">
-                Catalogue
-              </span>
-              <div className="w-8 h-0.5 bg-[#A8D878]" />
-            </div>
-            <h1 className="text-5xl lg:text-6xl font-black text-white mb-4 drop-shadow-lg">
-              Our Products &amp; Bulk Offerings
-            </h1>
-            <p className="text-green-100 text-lg max-w-xl mx-auto drop-shadow">
-              Premium coconut varieties sourced directly from Tamil Nadu farms,
-              available for bulk B2B orders.
-            </p>
-          </AnimateOnScroll>
-        </div>
-      </section>
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#1E3A0F]/12 via-[#2D5016]/10 to-[#2D5016]/9" />
+  <div className="absolute inset-0 bg-black/30" />
+
+  {/* Content */}
+  <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+    <AnimateOnScroll>
+      <div className="flex items-center justify-center gap-3 mb-5">
+        <div className="w-10 h-[1px] bg-[#A8D878]" />
+        <span className="text-white text-sm font-semibold uppercase tracking-[0.3em]">
+          Catalogue
+        </span>
+        <div className="w-10 h-[1px] bg-[#A8D878]" />
+      </div>
+
+      <h1 className="text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
+        Our Products & Bulk Offerings
+      </h1>
+
+      <p className="text-lg lg:text-xl text-green-100 max-w-2xl mx-auto leading-relaxed">
+        Premium coconut varieties sourced directly from Tamil Nadu farms,
+        available for bulk B2B orders.
+      </p>
+    </AnimateOnScroll>
+  </div>
+</section>
 
       {/* Product Rows */}
       <section className="section-pad bg-white">
